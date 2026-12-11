@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sweet Akka 🎀</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff1f6;
+    color: #a33d6d;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* Background decorations */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    z-index: 20;
+    pointer-events: none;
+    animation: floatUp 8s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+    radial-gradient(circle at top left, #fff 0%, transparent 40%),
+    linear-gradient(135deg,#ffd6e7,#ffeaf2,#f6dcff);
+    position: relative;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: white;
+    color: #e75b98;
+    font-size: 13px;
+    box-shadow: 0 5px 20px #e78bb733;
+}
+
+.hero h1 {
+    font-family: 'Pacifico', cursive;
+    color: #e64f91;
+    font-size: clamp(42px, 9vw, 75px);
+    line-height: 1.4;
+    margin: 25px 0;
+    text-shadow: 3px 5px 15px #ff9ecb77;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #92516e;
+    line-height: 2;
+}
+
+.main-btn {
+    background: linear-gradient(135deg,#ff70a8,#df4387);
+    color: white;
+    padding: 16px 30px;
+    border-radius: 40px;
+    margin-top: 30px;
+    font-size: 15px;
+    box-shadow: 0 8px 25px #e75b9866;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+}
+
+/* Sections */
+
+section {
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 6vw, 42px);
+    color: #df5590;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #a96a83;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #fff;
+    border: 2px solid #ffe0ed;
+    border-radius: 28px;
+    padding: 35px;
+    max-width: 680px;
+    margin: auto;
+    box-shadow: 0 12px 35px #df8db322;
+}
+
+.card p {
+    line-height: 2;
+    font-size: 15px;
+}
+
+.big-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+/* Cake */
+
+.cake-area {
+    background: linear-gradient(135deg,#ffe6f0,#f9e8ff);
+}
+
+.cake {
+    font-size: 100px;
+    margin: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+/* Gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 18px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.photo {
+    background: white;
+    padding: 10px 10px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #d77ba522;
+    transition: .3s;
+}
+
+.photo:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+.photo img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo p {
+    padding-top: 12px;
+    font-size: 13px;
+}
+
+/* Envelope */
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    transition: .3s;
+}
+
+.envelope:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.letter {
+    display: none;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #fff;
+    border: 2px dashed #ff9fc5;
+    border-radius: 25px;
+    line-height: 2;
+    animation: appear .7s ease;
+}
+
+/* Gift */
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    display: inline-block;
+    transition: .4s;
+}
+
+.gift:hover {
+    transform: rotate(12deg) scale(1.1);
+}
+
+.gift-message {
+    display: none;
+    background: white;
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 25px;
+    animation: appear .7s ease;
+}
+
+footer {
+    background: #e85d96;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    section {
+        padding: 60px 17px;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .photo img {
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="tag">🎀 A little surprise made with love 🎀</div>
+
+        <h1>Happy Birthday<br>My Sweet Akka! 💗</h1>
+
+        <p>
+            Today is all about YOU! 🌷<br>
+            The prettiest soul, the sweetest smile,<br>
+            and the most wonderful sister in my world.
+        </p>
+
+        <button class="main-btn"
+        onclick="document.getElementById('love').scrollIntoView()">
+            Start Your Surprise 💝
+        </button>
+
+        <p style="margin-top:35px">Scroll down for your magic ✨</p>
+    </div>
+</div>
+
+<!-- LOVE MESSAGE -->
+
+<section id="love">
+
+    <h2 class="section-title">To My Favourite Person 💕</h2>
+
+    <p class="subtitle">A little message from my heart...</p>
+
+    <div class="card">
+
+        <div class="big-heart">💗</div>
+
+        <p>
+            Dear Akka,<br><br>
+
+            You are not just my sister.
+            You are my happiness, my biggest supporter,
+            my secret keeper and my forever best friend. 🥹
+
+            <br><br>
+
+            Thank you for every little thing you do.
+            Thank you for your love, care, fights,
+            laughter and unforgettable memories.
+
+            <br><br>
+
+            I may not say it every day,
+            but you mean the whole world to me.
+
+            <br><br>
+
+            I wish you endless happiness,
+            beautiful dreams, lots of success
+            and a lifetime full of smiles.
+
+            <br><br>
+
+            Love you sooooo much, Akka! ❤️
+        </p>
+
+    </div>
+</section>
+
+<!-- CAKE -->
+
+<section class="cake-area">
+
+    <h2 class="section-title">Time for Cake! 🎂</h2>
+
+    <p class="subtitle">Make a birthday wish, Akka!</p>
+
+    <div class="cake">🎂</div>
+
+    <button class="main-btn" onclick="blowCandles()">
+        Blow the Candles 🕯️
+    </button>
+
+    <p id="cake-message" style="margin-top:25px">
+        Make a beautiful wish! 💗
+    </p>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+    <h2 class="section-title">Our Little Memories 📸</h2>
+
+    <p class="subtitle">Every picture holds a special memory.</p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="photo1.jpg" alt="Our memory 1">
+            <p>My favourite memory 💗</p>
+        </div>
+
+        <div class="photo">
+            <img src="photo2.jpg" alt="Our memory 2">
+            <p>Forever together 🌸</p>
+        </div>
+
+        <div class="photo">
+            <img src="photo3.jpg" alt="Our memory 3">
+            <p>My happy place 🥹</p>
+        </div>
+
+        <div class="photo">
+            <img src="photo1.jpg" alt="Our memory 4">
+            <p>Love you always 💕</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LETTER -->
+
+<section style="background:#ffe4ef">
+
+    <h2 class="section-title">A Secret Letter 💌</h2>
+
+    <p class="subtitle">Someone has written something special for you...</p>
+
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <p>Tap the envelope to open your letter!</p>
+
+    <div class="letter" id="letter">
+
+        <h2 style="font-family:Pacifico;color:#e64f91">
+            My Dear Akka ❤️
+        </h2>
+
+        <p>
+            If I could choose a sister in every lifetime,
+            I would choose YOU every single time.
+
+            <br><br>
+
+            Even when we fight, even when we disagree,
+            you will always have a special place in my heart.
+
+            <br><br>
+
+            You are my forever person.
+            Never stop smiling, never stop dreaming
+            and never forget how special you are.
+
+            <br><br>
+
+            Happy Birthday, Akka! 🌷
+
+            <br><br>
+
+            With lots and lots of love,<br>
+            Your little one 💗
+        </p>
+
+    </div>
+</section>
+
+<!-- GIFT -->
+
+<section>
+
+    <h2 class="section-title">One Last Surprise! 🎁</h2>
+
+    <p class="subtitle">I saved something special just for you.</p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <p>Tap the gift box! 💝</p>
+
+    <div class="gift-message" id="giftMessage">
+
+        <h2 style="font-family:Pacifico;color:#e64f91">
+            Surpriseeeee! 🥳
+        </h2>
+
+        <p style="line-height:2;margin-top:20px">
+
+            You are the BEST AKKA in the entire universe! 🌍
+
+            <br><br>
+
+            I don't need a special reason to celebrate you.
+            Every day is special because you are in my life.
+
+            <br><br>
+
+            Stay blessed, stay happy and keep shining!
+
+            <br><br>
+
+            ❤️❤️❤️ I LOVE YOU AKKA ❤️❤️❤️
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2 style="font-family:Pacifico">
+        Made with endless love 💗
+    </h2>
+
+    <p>For my world's sweetest Akka 🎀</p>
+
+    <p>Happy Birthday! 🎂🌷</p>
+
+</footer>
+
+<script>
+
+// Floating hearts and flowers
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+
+    const items = ["💗","💕","💖","🌸","✨","🎀"];
+
+    heart.innerHTML =
+        items[Math.floor(Math.random() * items.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),10000);
+}
+
+setInterval(createHeart,600);
+
+
+// Open letter
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    letter.style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    for(let i=0;i<20;i++) {
+        createHeart();
+    }
+}
+
+
+// Open gift
+
+function openGift() {
+
+    const message = document.getElementById("giftMessage");
+
+    message.style.display = "block";
+
+    document.querySelector(".gift").innerHTML = "🎉";
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    for(let i=0;i<40;i++) {
+        createHeart();
+    }
+}
+
+
+// Birthday cake
+
+function blowCandles() {
+
+    document.querySelector(".cake").innerHTML = "🍰";
+
+    document.getElementById("cake-message").innerHTML =
+        "✨ Your wishes are on their way! Happy Birthday Akka! ❤️";
+
+    for(let i=0;i<40;i++) {
+        createHeart();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
